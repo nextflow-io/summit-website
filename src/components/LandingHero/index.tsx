@@ -11,6 +11,14 @@ import Pixels from '@modules/Pixels';
 import shareOverlay from '@images/pixel-share-overlay.svg';
 import SeqeraLogoDarkmode from '@icons/seqera-logo-darkmode.svg';
 
+const HEADLINE_CLASS = {
+  small: 'h4',
+  medium: 'h3',
+  large: 'h2',
+  xl: 'h1',
+  hero: 'h3 hero-title',
+} as const;
+
 interface HeroProps {
   /** Small monospace line above the headline, e.g. location and dates. */
   eyebrow?: string;
@@ -24,9 +32,8 @@ interface HeroProps {
   ctaLink2?: string;
   ctaExternal2?: boolean;
   namespace?: string;
-  headlineSize?: 'small' | 'medium' | 'large' | 'xl';
-  /** Replaces the headlineSize class with custom size classes. */
-  headlineClassName?: string;
+  /** Sanity sends null when unset, so the 'medium' fallback is applied at use. */
+  headlineSize?: keyof typeof HEADLINE_CLASS | null;
   image?: any;
   imageAlt?: string;
   isHome?: boolean;
@@ -66,8 +73,7 @@ const LandingHero: React.FC<HeroProps> = ({
   ctaLink2,
   ctaExternal1,
   ctaExternal2,
-  headlineSize = 'medium',
-  headlineClassName,
+  headlineSize,
   image,
   imageAlt,
   isHome,
@@ -262,14 +268,7 @@ const LandingHero: React.FC<HeroProps> = ({
                 </p>
               )}
               <h1
-                className={`w-full md:max-w-[800px] relative
-                  ${headlineClassName ?? ''}
-                  ${!headlineClassName && !headlineSize ? 'h3' : ''}
-                  ${!headlineClassName && headlineSize === 'xl' ? 'h1' : ''} 
-                  ${!headlineClassName && headlineSize === 'large' ? 'h2' : ''} 
-                  ${!headlineClassName && headlineSize === 'medium' ? 'h3' : ''} 
-                  ${!headlineClassName && headlineSize === 'small' ? 'h4' : ''} 
-                `}
+                className={`w-full md:max-w-[800px] relative ${HEADLINE_CLASS[headlineSize ?? 'medium']}`}
               >
                 <span
                   className="bg-black box-decoration-clone w-fit relative z-30"
