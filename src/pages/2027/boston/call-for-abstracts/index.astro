@@ -6,8 +6,8 @@
 // Call for Abstracts design canvas:
 //   1. Black hero with the animated pixels.
 //   2. Green section: About + topic ideas on the left, the Typeform on the
-//      right stretched to the left column's full height (on mobile the form
-//      comes first, at a fixed height).
+//      right at a fixed height, centred against the left column (on mobile the
+//      form comes first).
 //   3. White section: Talks / Posters specs.
 import Layout from '@layouts/Base.astro';
 import Meta from '@components/Meta/Meta.astro';
@@ -166,10 +166,11 @@ const cardCorner: Px[] = [
         </div>
       </div>
 
-      {/* On sm+ the form box fills the grid row, so its bottom lines up with the
-          end of the topic list; the help line hangs below it, outside the row. */}
-      <div id="submit" class="order-1 sm:order-2 scroll-mt-24 min-w-0 relative flex flex-col gap-3">
-        <div class="relative flex-1 min-h-[600px] bg-black border border-nextflow">
+      {/* Fixed height, vertically centred against the left column. Stretching it
+          to the column's full height (~900px+) made the one-question-at-a-time
+          Typeform look mostly empty. */}
+      <div id="submit" class="order-1 sm:order-2 scroll-mt-24 min-w-0 sm:self-center flex flex-col gap-3">
+        <div class="relative h-[600px] sm:h-[640px] bg-black border border-nextflow">
           {formCorners.map((c) => <div aria-hidden="true" class={`absolute z-10 w-[18px] h-[18px] ${c.pos} ${c.color}`}></div>)}
           <TypeformEmbed
             formId={CFA_TYPEFORM_ID}
@@ -182,7 +183,7 @@ const cardCorner: Px[] = [
         <noscript>
           <p><a class="underline" href={typeformUrl}>Open the abstract submission form</a></p>
         </noscript>
-        <p class="text-sm sm:absolute sm:top-full sm:mt-3">
+        <p class="text-sm">
           Having trouble viewing the form? <a class="underline" href={typeformUrl} target="_blank" rel="noopener noreferrer">Open it in a new window</a>.
         </p>
       </div>
@@ -203,7 +204,7 @@ const cardCorner: Px[] = [
           <dl class="flex flex-col border-b border-black sm:grid sm:grid-rows-subgrid sm:row-span-4">
             {f.rows.map(([label, value]) => (
               <div class="flex gap-6 py-4 border-t border-black">
-                <dt class="monospace text-sm leading-relaxed w-24 sm:w-28 shrink-0">{label}:</dt>
+                <dt class="monospace text-sm leading-relaxed w-20 sm:w-24 shrink-0">{label}:</dt>
                 <dd class="text-base leading-normal">{value}</dd>
               </div>
             ))}

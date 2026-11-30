@@ -25,6 +25,8 @@ interface HeroProps {
   ctaExternal2?: boolean;
   namespace?: string;
   headlineSize?: 'small' | 'medium' | 'large' | 'xl';
+  /** Replaces the headlineSize class with custom size classes. */
+  headlineClassName?: string;
   image?: any;
   imageAlt?: string;
   isHome?: boolean;
@@ -65,6 +67,7 @@ const LandingHero: React.FC<HeroProps> = ({
   ctaExternal1,
   ctaExternal2,
   headlineSize = 'medium',
+  headlineClassName,
   image,
   imageAlt,
   isHome,
@@ -260,11 +263,12 @@ const LandingHero: React.FC<HeroProps> = ({
               )}
               <h1
                 className={`w-full md:max-w-[800px] relative
-                  ${!headlineSize && 'h3'}
-                  ${headlineSize === 'xl' ? 'h1' : ''} 
-                  ${headlineSize === 'large' ? 'h2' : ''} 
-                  ${headlineSize === 'medium' ? 'h3' : ''} 
-                  ${headlineSize === 'small' ? 'h4' : ''} 
+                  ${headlineClassName ?? ''}
+                  ${!headlineClassName && !headlineSize ? 'h3' : ''}
+                  ${!headlineClassName && headlineSize === 'xl' ? 'h1' : ''} 
+                  ${!headlineClassName && headlineSize === 'large' ? 'h2' : ''} 
+                  ${!headlineClassName && headlineSize === 'medium' ? 'h3' : ''} 
+                  ${!headlineClassName && headlineSize === 'small' ? 'h4' : ''} 
                 `}
               >
                 <span

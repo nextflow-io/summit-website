@@ -26,11 +26,15 @@ const pastEvents = PAST_EVENTS.slice(0, 3).map(toBox);
     imgUrl={SHARE_IMAGE}
   />
 
+  {/* Sized so the title is always 2 lines ("Nextflow Summit / Boston 2027"):
+      "Nextflow Summit" is ~7.4em wide in Degular, which has to fit the
+      heading's width (viewport minus 32px gutters on mobile, 800px max on md+). */}
   <LandingHero
     isHome
     eyebrow={EVENT_LINE}
     title="Nextflow Summit Boston 2027"
     headlineSize="xl"
+    headlineClassName="leading-none text-[min(80px,11.5vw)] md:text-[100px]"
     content={content}
     ctaText1="Submit an abstract"
     ctaLink1={CFA_PATH}
