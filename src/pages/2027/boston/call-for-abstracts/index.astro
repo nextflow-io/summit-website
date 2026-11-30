@@ -5,8 +5,9 @@
 // Layout follows design direction E ("Hero A + body B, form high") from the
 // Call for Abstracts design canvas:
 //   1. Black hero with the animated pixels.
-//   2. Green section: About + topic ideas on the left, the Typeform pinned on
-//      the right (form near the fold; on mobile the form comes first).
+//   2. Green section: About + topic ideas on the left, the Typeform on the
+//      right sized to the viewport, centred against the left column (on mobile
+//      the form comes first).
 //   3. White section: Talks / Posters specs.
 import Layout from '@layouts/Base.astro';
 import Meta from '@components/Meta/Meta.astro';
@@ -43,7 +44,7 @@ const formats = [
     title: 'Talks',
     rows: [
       ['Format', 'In-person talk on stage'],
-      ['Length', '30 minutes, including Q&A'],
+      ['Length', '20–30 minutes, including Q&A'],
       ['Abstract', 'Up to 250 words, plus a title, speaker bio, and author list.'],
       ['Perks', 'Free event registration for selected speakers.'],
     ],
@@ -110,7 +111,7 @@ const cardCorner: Px[] = [
     <div class="container-xl relative z-30 pointer-events-none">
       <div class="flex flex-col gap-7 max-w-[900px]">
         <p class="self-start bg-nextflow text-black monospace uppercase text-sm px-2.5 py-1">{EVENT_LINE}</p>
-        <h1 class="h2 tracking-tight">
+        <h1 class="h3 hero-title tracking-tight">
           <span class="bg-black box-decoration-clone">{CFA_HEADLINE}</span>
         </h1>
         <p class="max-w-[760px] text-lg leading-relaxed">
@@ -134,10 +135,10 @@ const cardCorner: Px[] = [
     </div>
   </section>
 
-  {/* 2. About + topics, with the form pinned alongside */}
+  {/* 2. About + topics, with the form alongside */}
   <section class="relative bg-nextflow text-black py-20 sm:pt-28 sm:pb-32">
     {greenCorners.map((c) => <div aria-hidden="true" class={`absolute w-[18px] h-[18px] ${c.pos} ${c.color}`}></div>)}
-    <div class="container-xl relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-16 md:gap-18 items-start">
+    <div class="container-xl relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-16 md:gap-18">
       <div class="order-2 sm:order-1 flex flex-col gap-16 sm:gap-20 min-w-0">
         <div class="flex flex-col gap-7">
           <h2 class="h4 tracking-tight">About the Nextflow Summit</h2>
@@ -165,13 +166,20 @@ const cardCorner: Px[] = [
         </div>
       </div>
 
-      <div id="submit" class="order-1 sm:order-2 scroll-mt-24 min-w-0 sm:sticky sm:top-24 flex flex-col gap-3">
-        <div class="relative bg-black border border-nextflow">
+      {/* Vertically centred against the left column. On sm+ the height follows
+          the viewport (560-800px) so the longest step ("Tell us about your
+          work": title, description, co-authors...) shows without scrolling
+          on most screens; stretching to the column's full ~900px+ height made
+          the shorter steps look mostly empty. Typeform scrolls internally if a
+          step is still taller. */}
+      <div id="submit" class="order-1 sm:order-2 scroll-mt-24 min-w-0 sm:self-center flex flex-col gap-3">
+        <div class="relative h-[600px] sm:h-[clamp(560px,calc(100svh-8rem),800px)] bg-black border border-nextflow">
           {formCorners.map((c) => <div aria-hidden="true" class={`absolute z-10 w-[18px] h-[18px] ${c.pos} ${c.color}`}></div>)}
           <TypeformEmbed
             formId={CFA_TYPEFORM_ID}
             title={`Nextflow Summit Boston ${SUMMIT_YEAR}: Call for Abstracts`}
-            height="600px"
+            className="absolute inset-0"
+            height="100%"
             client:only="react"
           />
         </div>
@@ -188,15 +196,18 @@ const cardCorner: Px[] = [
   {/* 3. Talks / Posters */}
   <section class="relative bg-white text-black py-20 sm:py-30">
     {whiteCorners.map((c) => <div aria-hidden="true" class={`absolute w-[18px] h-[18px] ${c.pos} ${c.color}`}></div>)}
-    <div class="container-xl relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-6">
+    {/* Side by side, the cards share row tracks (subgrid): each spec row is as
+        tall as its taller counterpart, so the divider lines align across cards
+        even when one side's text wraps to two lines. */}
+    <div class="container-xl relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-y-0">
       {formats.map((f) => (
-        <article class="relative bg-nextflow-500 px-6 pt-10 pb-6 sm:px-12 sm:pt-12 sm:pb-8 flex flex-col gap-10">
+        <article class="relative bg-nextflow-500 px-6 pt-10 pb-6 sm:px-12 sm:pt-12 sm:pb-8 flex flex-col gap-10 sm:grid sm:grid-rows-subgrid sm:row-span-5 sm:gap-y-0">
           {cardCorner.map((c) => <div aria-hidden="true" class={`absolute w-[18px] h-[18px] ${c.pos} ${c.color}`}></div>)}
-          <h3 class="h4 tracking-tight">{f.title}</h3>
-          <dl class="flex flex-col border-b border-black">
+          <h3 class="h4 tracking-tight sm:mb-10">{f.title}</h3>
+          <dl class="flex flex-col border-b border-black sm:grid sm:grid-rows-subgrid sm:row-span-4">
             {f.rows.map(([label, value]) => (
-              <div class="flex gap-6 py-4 border-t border-black">
-                <dt class="monospace text-sm leading-relaxed w-24 sm:w-28 shrink-0">{label}:</dt>
+              <div class="flex gap-4 py-4 border-t border-black">
+                <dt class="monospace text-sm leading-relaxed w-20 shrink-0">{label}:</dt>
                 <dd class="text-base leading-normal">{value}</dd>
               </div>
             ))}
