@@ -206,8 +206,8 @@ const cardCorner: Px[] = [
           <h3 class="h4 tracking-tight sm:mb-10">{f.title}</h3>
           <dl class="flex flex-col border-b border-black sm:grid sm:grid-rows-subgrid sm:row-span-4">
             {f.rows.map(([label, value]) => (
-              <div class="flex gap-6 py-4 border-t border-black">
-                <dt class="monospace text-sm leading-relaxed w-20 sm:w-24 shrink-0">{label}:</dt>
+              <div class="flex gap-4 py-4 border-t border-black">
+                <dt class="monospace text-sm leading-relaxed w-20 shrink-0">{label}:</dt>
                 <dd class="text-base leading-normal">{value}</dd>
               </div>
             ))}
