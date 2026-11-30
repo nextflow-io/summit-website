@@ -58,6 +58,23 @@ h6,
   }
 }
 
+/* Page hero titles (homepage, Call for Abstracts, Past Events): one size so
+   every hero matches. 80px max keeps "Nextflow Summit / Boston 2027" on two
+   lines ("Nextflow Summit" is ~7.4em wide in Degular); on phones it scales
+   with the viewport so that line still fits between the 16px gutters. */
+.hero-title {
+  font-family: Degular, sans-serif;
+  font-weight: 400;
+  font-size: min(50px, 11.5vw);
+  line-height: 1;
+  @media (--sm) {
+    font-size: 4.5rem;
+  }
+  @media (--md) {
+    font-size: 5rem;
+  }
+}
+
 /* 50px */
 .h5 {
   font-size: 25px;

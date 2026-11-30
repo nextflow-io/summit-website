@@ -6,8 +6,8 @@
 // Call for Abstracts design canvas:
 //   1. Black hero with the animated pixels.
 //   2. Green section: About + topic ideas on the left, the Typeform on the
-//      right at a fixed height, centred against the left column (on mobile the
-//      form comes first).
+//      right sized to the viewport, centred against the left column (on mobile
+//      the form comes first).
 //   3. White section: Talks / Posters specs.
 import Layout from '@layouts/Base.astro';
 import Meta from '@components/Meta/Meta.astro';
@@ -111,7 +111,7 @@ const cardCorner: Px[] = [
     <div class="container-xl relative z-30 pointer-events-none">
       <div class="flex flex-col gap-7 max-w-[900px]">
         <p class="self-start bg-nextflow text-black monospace uppercase text-sm px-2.5 py-1">{EVENT_LINE}</p>
-        <h1 class="h2 tracking-tight">
+        <h1 class="hero-title tracking-tight">
           <span class="bg-black box-decoration-clone">{CFA_HEADLINE}</span>
         </h1>
         <p class="max-w-[760px] text-lg leading-relaxed">
@@ -166,11 +166,14 @@ const cardCorner: Px[] = [
         </div>
       </div>
 
-      {/* Fixed height, vertically centred against the left column. Stretching it
-          to the column's full height (~900px+) made the one-question-at-a-time
-          Typeform look mostly empty. */}
+      {/* Vertically centred against the left column. On sm+ the height follows
+          the viewport (640-800px) so the longest step ("Tell us about your
+          work": title, description, co-authors...) shows without scrolling
+          on most screens; stretching to the column's full ~900px+ height made
+          the shorter steps look mostly empty. Typeform scrolls internally if a
+          step is still taller. */}
       <div id="submit" class="order-1 sm:order-2 scroll-mt-24 min-w-0 sm:self-center flex flex-col gap-3">
-        <div class="relative h-[600px] sm:h-[640px] bg-black border border-nextflow">
+        <div class="relative h-[600px] sm:h-[clamp(640px,calc(100vh-10rem),800px)] bg-black border border-nextflow">
           {formCorners.map((c) => <div aria-hidden="true" class={`absolute z-10 w-[18px] h-[18px] ${c.pos} ${c.color}`}></div>)}
           <TypeformEmbed
             formId={CFA_TYPEFORM_ID}
