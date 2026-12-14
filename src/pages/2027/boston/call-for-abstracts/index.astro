@@ -184,14 +184,11 @@ const cardCorner: Px[] = [
         ))}
       </div>
 
-      {/* Vertically centred against the left column. On sm+ the height follows
-          the viewport (560-800px) so the longest step ("Tell us about your
-          work": title, description, co-authors...) shows without scrolling
-          on most screens; stretching to the column's full ~900px+ height made
-          the shorter steps look mostly empty. Typeform scrolls internally if a
-          step is still taller. */}
-      <div id="submit" class="order-1 sm:order-2 scroll-mt-24 min-w-0 sm:self-center flex flex-col gap-3">
-        <div class="relative h-[600px] sm:h-[clamp(560px,calc(100svh-8rem),800px)] bg-black border border-nextflow">
+      {/* Full height on sm+: the form stretches from the top of the left
+          column to its bottom, so there's no empty space beside the topic
+          themes. On mobile it comes first at a fixed 600px. */}
+      <div id="submit" class="order-1 sm:order-2 scroll-mt-24 min-w-0 flex flex-col gap-3">
+        <div class="relative h-[600px] sm:h-auto sm:flex-1 sm:min-h-[560px] bg-black border border-nextflow">
           {formCorners.map((c) => <div aria-hidden="true" class={`absolute z-10 w-[18px] h-[18px] ${c.pos} ${c.color}`}></div>)}
           <TypeformEmbed
             formId={CFA_TYPEFORM_ID}
