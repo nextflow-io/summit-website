@@ -5,9 +5,10 @@
 // Layout follows design direction E ("Hero A + body B, form high") from the
 // Call for Abstracts design canvas:
 //   1. Black hero with the animated pixels.
-//   2. Green section: About + the two topic themes on the left, the Typeform on the
-//      right sized to the viewport, centred against the left column (on mobile
-//      the form comes first).
+//   2. Green section: About across the full width, then the two topic themes
+//      on the left and the Typeform on the right, sized to the viewport and
+//      centred against the left column (on mobile the form comes before the
+//      themes).
 //   3. White section: Talks / Posters specs.
 import Layout from '@layouts/Base.astro';
 import Meta from '@components/Meta/Meta.astro';
@@ -158,16 +159,17 @@ const cardCorner: Px[] = [
   {/* 2. About + topics, with the form alongside */}
   <section class="relative bg-nextflow text-black py-20 sm:pt-28 sm:pb-32">
     {greenCorners.map((c) => <div aria-hidden="true" class={`absolute w-[18px] h-[18px] ${c.pos} ${c.color}`}></div>)}
+    {/* About spans the full width; the topic themes and the form start below it. */}
+    <div class="container-xl relative z-10 flex flex-col gap-7 mb-16 sm:mb-20">
+      <h2 class="h4 tracking-tight">About the Nextflow Summit</h2>
+      <p class="max-w-[900px]">
+        Nextflow Summit brings together the scientists, bioinformaticians, engineers, and
+        leaders who turn biological data into discoveries. Join us in Boston for two days of
+        talks, poster sessions, workshops and networking.
+      </p>
+    </div>
     <div class="container-xl relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-16 md:gap-18">
       <div class="order-2 sm:order-1 flex flex-col gap-16 sm:gap-20 min-w-0">
-        <div class="flex flex-col gap-7">
-          <h2 class="h4 tracking-tight">About the Nextflow Summit</h2>
-          <p>
-            Nextflow Summit brings together the scientists, bioinformaticians, engineers, and
-            leaders who turn biological data into discoveries. Join us in Boston for two days of
-            talks, poster sessions, workshops and networking.
-          </p>
-        </div>
         {themes.map((theme) => (
           <div class="flex flex-col gap-7">
             <h2 class="h5 tracking-tight">{theme.title}</h2>
