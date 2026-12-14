@@ -20,7 +20,7 @@ export const EVENT_DATES = 'April 27–30, 2027';
 export const EVENT_LINE = `Nextflow Summit ${EVENT_LOCATION} · ${EVENT_DATES}`;
 export const CFA_DEADLINE = 'February 5, 2027';
 export const CFA_DEADLINE_DAY = 'Friday';
-export const CFA_HEADLINE = 'Call for Abstracts for Talks and Posters is Now Open';
+export const CFA_HEADLINE = 'Call for Abstracts for Talks and Posters are Now Open';
 
 /** Social share image (og:image) for the 2027 pages: a Boston 2026 photo, 1200×630. */
 export const SHARE_IMAGE =
