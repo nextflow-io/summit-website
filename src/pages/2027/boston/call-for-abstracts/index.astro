@@ -1,11 +1,11 @@
 ---
 // 2027 Call for Abstracts, built in code (no Sanity) until the 2027 rebrand.
 // Copy is from marketing's landing-page doc
-// ("FY26Q4 - [Landing Page] Nextflow Summit Boston 2027", 2027 Copy tab).
+// ("FY26Q4 - [Landing Page] Nextflow Summit Boston 2027", "2027 Copy - V2" tab).
 // Layout follows design direction E ("Hero A + body B, form high") from the
 // Call for Abstracts design canvas:
 //   1. Black hero with the animated pixels.
-//   2. Green section: About + topic ideas on the left, the Typeform on the
+//   2. Green section: About + the two topic themes on the left, the Typeform on the
 //      right sized to the viewport, centred against the left column (on mobile
 //      the form comes first).
 //   3. White section: Talks / Posters specs.
@@ -17,7 +17,6 @@ import {
   SUMMIT_YEAR,
   CFA_TYPEFORM_ID,
   CFA_DEADLINE,
-  CFA_DEADLINE_DAY,
   CFA_HEADLINE,
   EVENT_LINE,
   SHARE_IMAGE,
@@ -25,18 +24,40 @@ import {
 
 const typeformUrl = `https://seqera.typeform.com/to/${CFA_TYPEFORM_ID}`;
 
-const topics = [
+const nextflowTopics = [
   'Real-world applications of Nextflow',
   'Lessons learned from pipeline development',
   'Building with and contributing to nf-core',
-  'Bio/ML and foundation models in practice',
   'Regulatory genomics and single-cell models',
-  'Protein and molecular design',
-  'AI across drug discovery and development',
-  'Agents and autonomous science',
-  'Connecting the wet lab and the dry lab',
+  'Scaling Nextflow with Seqera Platform',
   'Clinical genomics and diagnostics',
   'Data, GPUs and compute at scale',
+];
+
+const mlTopics = [
+  'Bio/ML and foundation models in practice',
+  'Predicting cell responses with virtual cells',
+  'Protein and molecular design',
+  'AI across drug discovery and development',
+  'Predicting clinical and therapeutic success',
+  'Agents and autonomous science',
+  'Lab automation and experimental validation',
+];
+
+// intro is trusted, hard-coded HTML (for the bold sentence in the ML theme).
+const themes = [
+  {
+    title: 'Building with Nextflow',
+    intro:
+      "Whether you're building Nextflow pipelines, running them at scale or contributing to the community, we want to hear what you learned. Real-world stories, hard-won lessons and work in progress are all welcome. Examples:",
+    topics: nextflowTopics,
+  },
+  {
+    title: 'New for 2027: Machine learning',
+    intro:
+      "This year we're adding a machine learning theme. We want to hear how ML is changing biology and drug discovery, with a focus on biomedical applications. <strong>Talks don't need to feature Nextflow.</strong> Examples:",
+    topics: mlTopics,
+  },
 ];
 
 const formats = [
@@ -46,7 +67,7 @@ const formats = [
       ['Format', 'In-person talk on stage'],
       ['Length', '20–30 minutes, including Q&A'],
       ['Abstract', 'Up to 250 words, plus a title, speaker bio, and author list.'],
-      ['Perks', 'Free event registration for selected speakers.'],
+      ['Perks', 'Free event registration for selected speakers'],
     ],
   },
   {
@@ -117,8 +138,7 @@ const cardCorner: Px[] = [
         <p class="max-w-[760px] text-lg leading-relaxed">
           <span class="bg-black box-decoration-clone">Whether you're running Nextflow at scale, designing proteins, training models or
           building agents, we want to hear how your work is moving discovery and development
-          forward. Tell us what you built, what it changed and what you learned along the way.
-          Submit your abstract by {CFA_DEADLINE_DAY}, {CFA_DEADLINE}.</span>
+          forward. Tell us what you built, what it changed and what you learned along the way.</span>
         </p>
         {/* Visible text is the deadline (marketing brief); the accessible name also says what the link does. */}
         <a
@@ -145,25 +165,23 @@ const cardCorner: Px[] = [
           <p>
             Nextflow Summit brings together the scientists, bioinformaticians, engineers, and
             leaders who turn biological data into discoveries. Join us in Boston for two days of
-            talks, poster sessions, workshops, and networking.
-          </p>
-          <p>
-            For 2027 we are adding an additional theme to our usual Nextflow Summit topics:
-            machine learning. Our field is undergoing a revolution and Nextflow sits right at the
-            heart of it. We want to hear about your work!
+            talks, poster sessions, workshops and networking.
           </p>
         </div>
-        <div class="flex flex-col gap-7">
-          <h2 class="h5 tracking-tight">Need inspiration? Here are some topic ideas</h2>
-          <ul class="flex flex-col gap-3.5">
-            {topics.map((t) => (
-              <li class="flex items-baseline gap-3.5 text-base leading-snug">
-                <span aria-hidden="true" class="shrink-0 w-2 h-2 bg-black -translate-y-0.5"></span>
-                {t}
-              </li>
-            ))}
-          </ul>
-        </div>
+        {themes.map((theme) => (
+          <div class="flex flex-col gap-7">
+            <h2 class="h5 tracking-tight">{theme.title}</h2>
+            <p set:html={theme.intro} />
+            <ul class="flex flex-col gap-3.5">
+              {theme.topics.map((t) => (
+                <li class="flex items-baseline gap-3.5 text-base leading-snug">
+                  <span aria-hidden="true" class="shrink-0 w-2 h-2 bg-black -translate-y-0.5"></span>
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
 
       {/* Vertically centred against the left column. On sm+ the height follows
