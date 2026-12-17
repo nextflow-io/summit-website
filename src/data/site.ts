@@ -1,10 +1,27 @@
-// Site-wide settings for the current Summit edition.
+// Site-wide settings and fallback copy for the current Summit edition (2027).
 //
-// Until the 2027 rebrand, the 2027 pages are built entirely in code (no Sanity),
-// and the header/footer navigation is defined here. The Sanity `menus` document is also shared with the archived
-// 2026 site (served from the `archive/summit-2026` branch and proxied at /2026/*),
-// whose SSR pages read it on every request, so it must not be repurposed for 2027.
-// When Sanity is linked again for 2027, switch `USE_CMS_MENUS` back to true.
+// Every page on this site is static: Sanity is read once at build time, so an edit
+// in the Studio appears after marketing presses "Deploy" (a production build of
+// `master`). The 2026 site is a static archive with no Sanity dependency, so the
+// shared singletons (`settings`, `menus`, `bostonOverview`, `bostonCfa`, ...) now
+// belong to 2027.
+//
+// Those singletons were still holding 2026 content when 2027 launched, so reading
+// Sanity is behind two explicit switches. Until a switch is flipped the 2027 pages
+// use only the values in this file, whatever is published in the Studio:
+//
+//   USE_CMS_MENUS  header, mobile and footer navigation from the `menus` document.
+//                  Flip once a 2027 `menus` is published.
+//   USE_CMS_PAGES  homepage and Call for Abstracts copy from `settings`,
+//                  `bostonOverview` and `bostonCfa` (see src/data/pageCopy.ts).
+//                  Flip once the 2027 versions of those three are published.
+//
+// With a switch on, each value below stays as the per-field fallback: a field left
+// empty in Sanity shows the value here instead of blanking the page.
+//
+// Exception: 404, /newsletter and /attending have always read `settings` (title and
+// description for <title>/meta) without a switch, so publishing `settings` changes
+// those three pages at the next deploy.
 import type { MenusData } from './menus';
 
 export const SUMMIT_YEAR = 2027;
@@ -29,7 +46,11 @@ export const SHARE_IMAGE =
   'https://cdn.sanity.io/images/o2y1bt2g/summit/555c7f3a7c348fded134cd8e1ba6563e139ac77c-6960x4640.jpg?w=1200&h=630&fit=crop&auto=format';
 export const PAST_EVENTS_PATH = '/past-events';
 
+/** Read the navigation from the Sanity `menus` document (see header comment). */
 export const USE_CMS_MENUS = false;
+
+/** Read homepage and Call for Abstracts copy from Sanity (see header comment). */
+export const USE_CMS_PAGES = false;
 
 const internal = (path: string) => ({ isExternal: false, internalLink: path });
 const external = (url: string) => ({ isExternal: true, externalUrl: url });

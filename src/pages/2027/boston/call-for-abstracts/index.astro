@@ -1,5 +1,7 @@
 ---
-// 2027 Call for Abstracts, built in code (no Sanity) until the 2027 rebrand.
+// 2027 Call for Abstracts. The hero (headline, intro, deadline button) and meta
+// come from `getCfaCopy()`: the code values, or the published `bostonCfa` once
+// USE_CMS_PAGES is on (src/data/site.ts). The rest of the page is code.
 // Copy is from marketing's landing-page doc
 // ("FY26Q4 - [Landing Page] Nextflow Summit Boston 2027", "2027 Copy - V2" tab).
 // Layout follows design direction E ("Hero A + body B, form high") from the
@@ -19,10 +21,11 @@ import {
   CFA_SESSIONIZE_URL,
   CFA_DEADLINE,
   CFA_DEADLINE_TIME,
-  CFA_HEADLINE,
   EVENT_LINE,
-  SHARE_IMAGE,
 } from '@data/site';
+import { getCfaCopy } from '@data/pageCopy';
+
+const cfa = await getCfaCopy();
 
 const nextflowTopics = [
   'Real-world applications of Nextflow',
@@ -120,11 +123,7 @@ const cardCorner: Px[] = [
 ---
 
 <Layout>
-  <Meta
-    title={`Call for Abstracts | Boston ${SUMMIT_YEAR}`}
-    description="Whether you're running Nextflow at scale, designing proteins, training models or building agents, we want to hear how your work is moving discovery and development forward."
-    imgUrl={SHARE_IMAGE}
-  />
+  <Meta {...cfa.meta} />
 
   {/* 1. Hero */}
   <section class="relative bg-black text-white overflow-hidden py-20 sm:pt-28 sm:pb-32">
@@ -133,20 +132,18 @@ const cardCorner: Px[] = [
       <div class="flex flex-col gap-7 max-w-[900px]">
         <p class="self-start bg-nextflow text-black monospace uppercase text-sm px-2.5 py-1">{EVENT_LINE}</p>
         <h1 class="h3 hero-title tracking-tight">
-          <span class="bg-black box-decoration-clone">{CFA_HEADLINE}</span>
+          <span class="bg-black box-decoration-clone">{cfa.headline}</span>
         </h1>
         <p class="max-w-[760px] text-lg leading-relaxed">
-          <span class="bg-black box-decoration-clone">Whether you're running Nextflow at scale, designing proteins, training models or
-          building agents, we want to hear how your work is moving discovery and development
-          forward. Tell us what you built, what it changed and what you learned along the way.</span>
+          <span class="bg-black box-decoration-clone">{cfa.intro}</span>
         </p>
         {/* Visible text is the deadline (marketing brief); the accessible name also says what the link does. */}
         <a
           href="#submit"
-          aria-label={`Deadline: ${CFA_DEADLINE}. Submit an abstract`}
+          aria-label={`${cfa.deadlineLabel}. Submit an abstract`}
           class="pointer-events-auto self-start inline-flex items-center gap-3.5 min-h-12 px-5 bg-nextflow text-black monospace uppercase text-sm hover:bg-nextflow-400 transition-colors"
         >
-          Deadline: {CFA_DEADLINE}
+          {cfa.deadlineLabel}
           <span aria-hidden="true" class="inline-flex items-center justify-center w-5 h-5 bg-black text-nextflow">
             <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"></path></svg>
           </span>

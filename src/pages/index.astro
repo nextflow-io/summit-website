@@ -1,39 +1,34 @@
 ---
-// 2027 holding homepage, built in code (no Sanity) until the 2027 rebrand.
-// Hero copy is taken from marketing's landing-page doc; the full Call for
-// Abstracts lives on its own page (CFA_PATH).
+// 2027 homepage. Hero copy and meta come from `getHomeCopy()`: the code values
+// in src/data/site.ts, or the published `bostonOverview` once USE_CMS_PAGES is on.
+// The full Call for Abstracts lives on its own page (CFA_PATH).
 import Layout from '@layouts/Base.astro';
 import Meta from '@components/Meta/Meta.astro';
 import LandingHero from '@components/LandingHero';
 import FeatureBlocks from '@modules/FeatureBlocks';
-import { CFA_PATH, SHARE_IMAGE, CFA_DEADLINE, CFA_DEADLINE_DAY, CFA_HEADLINE, EVENT_LINE } from '@data/site';
+import { EVENT_LINE } from '@data/site';
+import { getHomeCopy } from '@data/pageCopy';
 import { PAST_EVENTS, toBox } from '@data/pastEvents';
 import { textBlocks } from '@utils/textBlocks';
 
-const content = textBlocks(
-  'Nextflow Summit brings together the scientists, bioinformaticians, engineers, and leaders who turn biological data into discoveries. Join us in Boston for two days of talks, poster sessions, workshops, and networking.',
-  `${CFA_HEADLINE}. Submit your abstract by ${CFA_DEADLINE_DAY}, ${CFA_DEADLINE}.`,
-);
+const home = await getHomeCopy();
 
 // Only the three most recent editions on the homepage; the rest are on /past-events.
 const pastEvents = PAST_EVENTS.slice(0, 3).map(toBox);
 ---
 
 <Layout>
-  <Meta
-    title="Home"
-    description="Nextflow Summit brings together the scientists, bioinformaticians, engineers, and leaders who turn biological data into discoveries."
-    imgUrl={SHARE_IMAGE}
-  />
+  <Meta {...home.meta} />
 
   <LandingHero
     isHome
     eyebrow={EVENT_LINE}
-    title="Nextflow Summit Boston 2027"
+    title={home.headline}
     headlineSize="hero"
-    content={content}
-    ctaText1="Submit an abstract"
-    ctaLink1={CFA_PATH}
+    content={home.content}
+    ctaText1={home.ctaText}
+    ctaLink1={home.ctaLink}
+    {...(home.ctaExternal ? { ctaExternal1: true } : {})}
     client:load
   />
 
