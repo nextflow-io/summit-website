@@ -12,7 +12,7 @@ type Props = {
   sessionType?: 'Talk' | 'Poster';
 };
 
-const YouTubeEmbed = ({ id }) => {
+const YouTubeEmbed = ({ id, title = 'Recording' }: { id?: string; title?: string }) => {
   if (!id) return null;
   return (
     <div className="w-full h-0 relative pb-[56.75%] overflow-hidden">
@@ -20,7 +20,7 @@ const YouTubeEmbed = ({ id }) => {
         width="100%"
         height="100%"
         src={`https://www.youtube.com/embed/${id}`}
-        title=""
+        title={title}
         className="absolute top-0 left-0 right-0 bottom-0 w-full h-full"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
         allowFullScreen
@@ -144,8 +144,12 @@ const EventPosts: React.FC<Props> = ({ post, sessionDate, sessionType }) => {
       {/* youtube */}
       {post.youtube && (
         <div id="recording" className="bg-white w-full px-4 py-8">
-          <div className="container-md w-full h-full bg-nextflow py-8">
-            <YouTubeEmbed id={post.youtube} />
+          <div className="container-md w-full h-full bg-nextflow py-8 flex flex-col gap-8">
+            {post.recordings?.length ? (
+              post.recordings.map((r) => <YouTubeEmbed key={r.id} id={r.id} title={r.title} />)
+            ) : (
+              <YouTubeEmbed id={post.youtube} title={`Recording: ${post.title ?? ''}`} />
+            )}
           </div>
         </div>
       )}

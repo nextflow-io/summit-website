@@ -1,4 +1,5 @@
 import { sanityClient } from "sanity:client";
+import { withRecordings } from './recordings';
 import { getDraftClient } from "./draftClient";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -119,9 +120,13 @@ const filterByLocation = (
   const filterSections = (sections?: AgendaSection[]) =>
     sections?.map((section) => ({
       ...section,
-      agendaItems: section.agendaItems?.filter(
-        (item) => !item.location || item.location === location
-      ),
+      agendaItems: section.agendaItems
+        ?.filter((item) => !item.location || item.location === location)
+        .map((item) =>
+          item.associatedEvents
+            ? { ...item, associatedEvents: withRecordings(item.associatedEvents) }
+            : item
+        ),
     }));
 
   return {

@@ -11,7 +11,10 @@ const host = "https://summit.nextflow.io";
 export default defineConfig({
   site: host,
   build: {
-    assetsPrefix: 'https://nextflow-summit-2026.netlify.app'
+    // Scripts and styles load from the 2026 Netlify site so pages work when proxied
+    // at summit.nextflow.io/2026. Override only for a reviewable draft deploy, e.g.
+    // ASSETS_PREFIX=https://<alias>--nextflow-summit-2026.netlify.app npm run build
+    assetsPrefix: process.env.ASSETS_PREFIX || 'https://nextflow-summit-2026.netlify.app'
   },
   integrations: [
     react(),
