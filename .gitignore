@@ -6,3 +6,6 @@ dist
 
 # Local Netlify folder
 .netlify
+
+# Sanity files downloaded by scripts/archive-sanity-assets.mjs
+.cache

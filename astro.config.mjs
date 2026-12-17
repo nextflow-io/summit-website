@@ -4,7 +4,6 @@ import { sanityIntegration } from "@sanity/astro";
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import glsl from "vite-plugin-glsl";
-import netlify from "@astrojs/netlify";
 import icon from "astro-icon";
 
 const host = "https://summit.nextflow.io";
@@ -34,8 +33,7 @@ export default defineConfig({
   vite: {
     plugins: [glsl()],
   },
-  output: "hybrid",
-  adapter: netlify({
-    edgeMiddleware: true,
-  }),
+  // Static 2026 archive: plain HTML only, no Netlify functions. Do not rebuild
+  // this branch; see ARCHIVE.md.
+  output: "static",
 });

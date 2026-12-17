@@ -1,6 +1,5 @@
 import { sanityClient } from "sanity:client";
-import imageUrlBuilder from "@sanity/image-url";
-const builder = imageUrlBuilder(sanityClient);
+import { urlFor } from "./sanity-image.js";
 
 export type Sponsor = {
   name: string;
@@ -28,7 +27,7 @@ const rankOrder = {
 function parseSponsors(sponsors): Sponsor[] {
   return sponsors.map((sponsor) => ({
     ...sponsor,
-    image: sponsor.image ? builder.image(sponsor.image).url() : null,
+    image: sponsor.image ? urlFor(sponsor.image).url() : null,
     slug: sponsor.name.toLowerCase().replace(/ /g, "-"),
   })) as Sponsor[];
 }
