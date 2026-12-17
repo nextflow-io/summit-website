@@ -1,7 +1,3 @@
-[[edge_functions]]
-  function = "og.png"
-  path = "/og.png"
-
 
 # Allow assets to be loaded cross-origin so the site works when
 # proxied from https://summit.nextflow.io/2026/...
