@@ -1,6 +1,7 @@
 import { sanityClient } from "sanity:client";
+import { withRecordings } from "./recordings";
 
-const getAllEventPosts = await sanityClient.fetch(
+const getAllEventPostsFromCms = await sanityClient.fetch(
   `*[_type == "event"]{
    ...,
    title,
@@ -82,5 +83,7 @@ const getAllVirtualEventPosts = await sanityClient.fetch(
    },
   }`,
 );
+
+const getAllEventPosts = getAllEventPostsFromCms?.map(withRecordings);
 
 export { getAllEventPosts, getAllVirtualEventPosts };
