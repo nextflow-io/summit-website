@@ -1,6 +1,6 @@
 ---
 name: summit-cms
-description: Edit Nextflow Summit website content in Sanity and publish it to the live site. Use whenever a task involves changing CMS content for the summit-website repo — talks/events, speakers, posters, sponsors, agenda, page copy, embedding YouTube recordings — or making such changes appear on summit.nextflow.io (which needs a Netlify rebuild). Covers the no-deployed-schema write workaround and the master-branch deploy gotcha.
+description: Edit Nextflow Summit website content in Sanity and publish it to the live site. Use whenever a task involves changing CMS content for the summit-website repo — talks/events, speakers, posters, sponsors, agenda, page copy, embedding YouTube recordings — or making such changes appear on summit.nextflow.io (which needs a Netlify rebuild). Covers the no-deployed-schema write workaround and how to rebuild master.
 ---
 
 # Editing summit-website CMS content and publishing it
@@ -55,7 +55,7 @@ First check there are no drafts that would clash:
 
 - Edits to **`event`, `speaker`, `poster`, `sponsor`, `blog`, `keyDate`** are baked
   in at **build time** (`src/data/*.ts` top-level `await`). They appear on the live
-  **static** pages (e.g. `/2026/boston/agenda/<slug>/`) **only after a redeploy**.
+  **static** pages **only after a redeploy**.
 - Edits surfaced through **SSR** pages (agenda *listing*, overview, faq, settings,
   menus — anything with `prerender = false`) appear **immediately**, no deploy.
 
@@ -64,16 +64,19 @@ you just haven't rebuilt.
 
 ## 4. Deploy to production = rebuild `master`
 
-Production is the **`master`** branch on Netlify. The Studio "Deploy" button / the
-build hook in the `webhook_deploy` doc point at **`2026-mvp`** (wrong branch, and
-its build errors), and the stored Netlify token is **read-only** (can't `POST
-/builds`). So force the hook onto master:
+Production is the **`master`** branch on Netlify project `nextflow-summit-2027`. The
+Studio's Netlify tool ("Summit 2027" widget, `webhook_deploy` doc) builds it: ask the
+user to press **Deploy** there. If you must trigger it yourself, the hook is in that
+doc (the stored Netlify token is **read-only**, so it can't `POST /builds`):
 
 ```bash
-# fetch secrets from Sanity (public repo — never hardcode these):
+# fetch secrets from Sanity (public repo — never hardcode or print these):
 #   query *[_type=="webhook_deploy"][0]{buildHook, accessToken, siteId}
-curl -sS -X POST -d '{}' "<buildHook>?trigger_branch=master&trigger_title=<msg>"
+curl -sS -X POST -d '{}' "<buildHook>?trigger_title=<msg>"
 ```
+
+Never point that widget or any hook at an `archive/summit-*` branch or a past year's
+Netlify project: past years are frozen static deploys (see `CLAUDE.md`).
 
 Poll until ready, then verify the rendered HTML (not just Sanity):
 
@@ -88,8 +91,7 @@ serialized in the page HTML once the rebuild lands.
 ## 5. Tell the user
 
 Report: what changed in Sanity, whether a rebuild was needed, the deploy state, and
-the live-page verification. Flag the `2026-mvp` build-hook misconfiguration if it's
-relevant — it's an ongoing footgun until someone repoints the hook to `master`.
+the live-page verification.
 
 ## Previewing unpublished drafts (no deploy)
 
