@@ -1,4 +1,4 @@
-# 2027 - Call for Abstracts (Typeform) replaces the old Swoogo CFA pages.
+# 2027 - Call for Abstracts page (submissions on Sessionize) replaces the old Swoogo CFA pages.
 # Forced (!) so they win over the SSR catch-all at the end of this file.
 /call-for-abstracts         /2027/boston/call-for-abstracts/   301!
 /call-for-abstracts/*       /2027/boston/call-for-abstracts/   301!
