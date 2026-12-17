@@ -211,10 +211,24 @@ export async function fetchMenus(): Promise<MenusData> {
   return data;
 }
 
+const hasItems = <T>(list?: T[] | null): list is T[] => Array.isArray(list) && list.length > 0;
+
 /**
  * Menus for the current site: the code-defined holding menus while
- * `USE_CMS_MENUS` is false (see `src/data/site.ts`), otherwise the Sanity doc.
+ * `USE_CMS_MENUS` is false (see `src/data/site.ts`). Otherwise the Sanity doc,
+ * with each menu falling back to its holding version when left empty, so an
+ * unfinished `menus` document never leaves the header or footer blank.
  */
 export async function fetchSiteMenus(): Promise<MenusData> {
-  return USE_CMS_MENUS ? fetchMenus() : HOLDING_MENUS;
+  if (!USE_CMS_MENUS) return HOLDING_MENUS;
+  const cms = await fetchMenus();
+  if (!cms) return HOLDING_MENUS;
+  return {
+    ...cms,
+    headerMenu: hasItems(cms.headerMenu) ? cms.headerMenu : HOLDING_MENUS.headerMenu,
+    headerBtn: cms.headerBtn?.buttonText ? cms.headerBtn : HOLDING_MENUS.headerBtn,
+    mobileMenu: hasItems(cms.mobileMenu) ? cms.mobileMenu : HOLDING_MENUS.mobileMenu,
+    mobileBtn: cms.mobileBtn?.buttonText ? cms.mobileBtn : HOLDING_MENUS.mobileBtn,
+    footerMenu: hasItems(cms.footerMenu) ? cms.footerMenu : HOLDING_MENUS.footerMenu,
+  };
 }
