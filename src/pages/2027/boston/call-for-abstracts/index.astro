@@ -5,24 +5,24 @@
 // Layout follows design direction E ("Hero A + body B, form high") from the
 // Call for Abstracts design canvas:
 //   1. Black hero with the animated pixels.
-//   2. Green section: About + the two topic themes on the left, the Typeform on the
-//      right sized to the viewport, centred against the left column (on mobile
-//      the form comes first).
+//   2. Green section: About + the two topic themes on the left, the submit panel
+//      on the right, centred against the left column (on mobile the panel comes
+//      first). Submissions happen on Sessionize, which forbids framing
+//      (CSP frame-ancestors), so the panel links out instead of embedding it.
 //   3. White section: Talks / Posters specs.
 import Layout from '@layouts/Base.astro';
 import Meta from '@components/Meta/Meta.astro';
 import Pixels from '@modules/Pixels';
-import TypeformEmbed from '@components/TypeformEmbed';
+import Button from '@components/Button';
 import {
   SUMMIT_YEAR,
-  CFA_TYPEFORM_ID,
+  CFA_SESSIONIZE_URL,
   CFA_DEADLINE,
+  CFA_DEADLINE_TIME,
   CFA_HEADLINE,
   EVENT_LINE,
   SHARE_IMAGE,
 } from '@data/site';
-
-const typeformUrl = `https://seqera.typeform.com/to/${CFA_TYPEFORM_ID}`;
 
 const nextflowTopics = [
   'Real-world applications of Nextflow',
@@ -184,29 +184,37 @@ const cardCorner: Px[] = [
         ))}
       </div>
 
-      {/* Vertically centred against the left column. On sm+ the height follows
-          the viewport (560-800px) so the longest step ("Tell us about your
-          work": title, description, co-authors...) shows without scrolling
-          on most screens; stretching to the column's full ~900px+ height made
-          the shorter steps look mostly empty. Typeform scrolls internally if a
-          step is still taller. */}
-      <div id="submit" class="order-1 sm:order-2 scroll-mt-24 min-w-0 sm:self-center flex flex-col gap-3">
-        <div class="relative h-[600px] sm:h-[clamp(560px,calc(100svh-8rem),800px)] bg-black border border-nextflow">
-          {formCorners.map((c) => <div aria-hidden="true" class={`absolute z-10 w-[18px] h-[18px] ${c.pos} ${c.color}`}></div>)}
-          <TypeformEmbed
-            formId={CFA_TYPEFORM_ID}
-            title={`Nextflow Summit Boston ${SUMMIT_YEAR}: Call for Abstracts`}
-            className="absolute inset-0"
-            height="100%"
-            client:only="react"
-          />
+      {/* Vertically centred against the left column. */}
+      <div id="submit" class="order-1 sm:order-2 scroll-mt-24 min-w-0 sm:self-center">
+        <div class="relative bg-black text-white border border-nextflow px-6 py-16 sm:px-12 sm:py-20 flex flex-col gap-10">
+          {formCorners.map((c) => <div aria-hidden="true" class={`absolute w-[18px] h-[18px] ${c.pos} ${c.color}`}></div>)}
+          <div class="flex flex-col gap-7">
+            <h2 class="h4 tracking-tight">Submit your abstract</h2>
+            <p>
+              Abstracts are submitted on Sessionize. Log in with an account you already have
+              (work, school or social) or create one, then submit a talk or a poster.
+            </p>
+          </div>
+          <dl class="flex flex-col border-b border-white">
+            <div class="flex gap-4 py-4 border-t border-white">
+              <dt class="monospace text-sm leading-relaxed w-24 shrink-0">Deadline:</dt>
+              <dd class="text-base leading-normal">{CFA_DEADLINE}, <span class="whitespace-nowrap">{CFA_DEADLINE_TIME}</span></dd>
+            </div>
+            <div class="flex gap-4 py-4 border-t border-white">
+              <dt class="monospace text-sm leading-relaxed w-24 shrink-0">You need:</dt>
+              <dd class="text-base leading-normal">A title, an abstract of up to 250 words, a speaker bio and the author list.</dd>
+            </div>
+          </dl>
+          <Button
+            href={CFA_SESSIONIZE_URL}
+            target="_self"
+            rel="external"
+            arrow
+            className="self-start min-h-12 !px-5 !text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          >
+            Submit on Sessionize
+          </Button>
         </div>
-        <noscript>
-          <p><a class="underline" href={typeformUrl}>Open the abstract submission form</a></p>
-        </noscript>
-        <p class="text-sm">
-          Having trouble viewing the form? <a class="underline" href={typeformUrl} target="_blank" rel="noopener noreferrer">Open it in a new window</a>.
-        </p>
       </div>
     </div>
   </section>

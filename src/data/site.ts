@@ -9,8 +9,8 @@ import type { MenusData } from './menus';
 
 export const SUMMIT_YEAR = 2027;
 
-/** Typeform ID for the 2027 Call for Abstracts (https://seqera.typeform.com/to/<id>). */
-export const CFA_TYPEFORM_ID = 'kLPH8WrD';
+/** Sessionize page where 2027 abstracts are submitted (it can't be iframed, so we link to it). */
+export const CFA_SESSIONIZE_URL = 'https://sessionize.com/nextflow-summit-boston-2027/';
 
 export const CFA_PATH = `/${SUMMIT_YEAR}/boston/call-for-abstracts`;
 
@@ -20,6 +20,8 @@ export const EVENT_DATES = 'April 27–30, 2027';
 export const EVENT_LINE = `Nextflow Summit ${EVENT_LOCATION} · ${EVENT_DATES}`;
 export const CFA_DEADLINE = 'February 5, 2027';
 export const CFA_DEADLINE_DAY = 'Friday';
+/** Closing time on the deadline day, as configured in Sessionize. */
+export const CFA_DEADLINE_TIME = '11:59 PM ET';
 export const CFA_HEADLINE = 'Call for Abstracts for Talks and Posters are Now Open';
 
 /** Social share image (og:image) for the 2027 pages: a Boston 2026 photo, 1200×630. */
