@@ -18,8 +18,7 @@ There is **no test or lint script** — don't invent one.
 - **Astro 4**, `output: "hybrid"` (`astro.config.mjs`) + React islands + Tailwind, on
   the `@astrojs/netlify` adapter (non-static pages run as Netlify SSR functions).
 - **Render mode per page:** a page is **SSR** if it has `export const prerender =
-  false`, otherwise **static** (built once at deploy). Notably the talk detail pages
-  `2026/<location>/agenda/[slug].astro` are static via `getStaticPaths()`.
+  false`, otherwise **static** (built once at deploy).
 - **Content = Sanity**, project `o2y1bt2g`, dataset **`summit`** (the `seqera`
   dataset in the same project powers the *main* nextflow.io site — not this one).
   Read through `sanity:client` (configured in `astro.config.mjs`); image URLs via
@@ -35,6 +34,21 @@ There is **no test or lint script** — don't invent one.
   schedule lives in `bostonAgenda`/`bcnAgenda`/`virtualAgenda` singletons that
   reference events.
 
+## Past years are separate, frozen Netlify projects
+
+`master` is the current edition (2027) on Netlify project `nextflow-summit-2027`,
+serving summit.nextflow.io. Each past year lives on its own `archive/summit-<year>`
+branch and Netlify project, proxied at `/<year>/*` by `public/_redirects`.
+
+- **2026 is a fully static archive** (tag `archive/summit-2026-static`, see
+  `ARCHIVE.md` on that branch): no Sanity calls, all images and PDFs copied into the
+  deploy, builds stopped and the deploy locked. **Never rebuild it**; to restore,
+  republish its locked deploy. So the `summit` dataset now belongs to 2027 and can be
+  edited freely, but some 2027 pages reuse 2026 images, so don't delete assets
+  without checking.
+- Archiving a year is documented step by step in Confluence ("Summit Website
+  Documentation", Marketing space).
+
 ## Editing CMS content or publishing to the live site → use the `summit-cms` skill
 
 Most work here is frontend. **If a task instead involves changing Sanity content**
@@ -42,7 +56,7 @@ Most work here is frontend. **If a task instead involves changing Sanity content
 appear on summit.nextflow.io, use the `summit-cms` skill.** It covers the two traps
 that otherwise waste time, so don't improvise around them:
 
-- Editing build-time data needs a **production rebuild of `master`**, and the Sanity
-  Studio "Deploy" button is mis-wired to a broken `2026-mvp` branch.
+- Editing build-time data needs a **production rebuild of `master`**: the Studio's
+  Netlify tool ("Summit 2027" Deploy button) triggers it.
 - Sanity's MCP **write** tools fail here (the Studio schema isn't deployed to the API),
   so writes go through `@sanity/client` + a CLI token.
