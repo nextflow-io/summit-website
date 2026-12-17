@@ -2,21 +2,19 @@
 // They live in code (not in Sanity's `youtube` field) so the change is reviewed in a
 // PR and the archive doesn't depend on later edits to the `summit` dataset.
 //
-// Keyed by the Sanity `event` _id. The first video replaces `youtube`; any further
-// videos (the Seqera Product Keynote has several segments) render below it.
+// Keyed by the Sanity `event` _id: one video per talk (`youtube`). The component
+// can render several per talk, but no talk uses more than one.
 // Sources: playlist "Nextflow Summit 2026 Virtual" (PLAgeqHCniq9k) and, for talks
 // not in that playlist yet, the Nextflow channel's uploads.
 
 export type Recording = { id: string; title: string };
 
 export const RECORDINGS: Record<string, Recording[]> = {
-  // Seqera Product Keynote
+  // Seqera Product Keynote (speaker: Evan Floden). The playlist's other Seqera
+  // segments (Nextflow Frontier, Sasha Dagayev, Drew DiPalma, Michael Tansini) have
+  // no talk in the 2026 virtual agenda, so they aren't shown.
   '111e45b0-9800-4d80-a106-9dd419b9e754': [
     { id: 'THLbOzspcOo', title: "Evan Floden: What's new in Seqera Platform" },
-    { id: '9ju_OMDcfCo', title: 'Introducing Nextflow Frontier: A Recursive, Closed-loop Discovery System' },
-    { id: 'Pj23zzsFNzc', title: 'Sasha Dagayev: Two years of AI at Seqera, and where agents go next' },
-    { id: '90bWJ4tjAUw', title: 'Drew DiPalma: From Data to Analysis, Faster' },
-    { id: 'eyE83cazh2k', title: 'Michael Tansini: Seqera Intelligent Compute' },
   ],
   // Nextflow Keynote
   'd17e9cb1-8153-47dc-bebc-b94b2af631c4': [
