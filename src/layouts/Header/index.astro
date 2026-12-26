@@ -9,7 +9,12 @@ import SecondaryMenu from './SecondaryMenu';
 import Logo from './Logo';
 import Button from '@components/Button';
 
-import { fetchSiteMenus, resolveSecondaryMenu, buildPrimaryNav } from '@data/menus';
+import {
+  fetchSiteMenus,
+  resolveSecondaryMenu,
+  buildPrimaryNav,
+  buildMobileMenu,
+} from '@data/menus';
 import { SUMMIT_YEAR } from '@data/site';
 import { formatLink } from '@utils/linkFormatter';
 
@@ -20,6 +25,7 @@ if (typeof Astro.props.showNav !== 'undefined') showNav = Astro.props.showNav;
 
 const primaryMenuItems = buildPrimaryNav(menus);
 const secondaryMenuItems = resolveSecondaryMenu(menus, pathname);
+const mobileMenuItems = buildMobileMenu(menus);
 ---
 
 <header
@@ -87,7 +93,7 @@ const secondaryMenuItems = resolveSecondaryMenu(menus, pathname);
   pathname={pathname}
   namespace={namespace}
   showNav={showNav}
-  mobileMenu={menus?.mobileMenu}
+  mobileMenu={mobileMenuItems}
   mobileButton={menus?.mobileBtn}
   mobileButton2={menus?.mobileBtn2}
   client:only="react"
