@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { SUMMIT_YEAR } from '@data/site';
 import Button from '@components/Button';
 import styles from './styles.module.css';
 import clsx from 'clsx';
@@ -10,7 +11,17 @@ import Pixels from '@modules/Pixels';
 import shareOverlay from '@images/pixel-share-overlay.svg';
 import SeqeraLogoDarkmode from '@icons/seqera-logo-darkmode.svg';
 
+const HEADLINE_CLASS = {
+  small: 'h4',
+  medium: 'h3',
+  large: 'h2',
+  xl: 'h1',
+  hero: 'h3 hero-title',
+} as const;
+
 interface HeroProps {
+  /** Small monospace line above the headline, e.g. location and dates. */
+  eyebrow?: string;
   title?: string;
   subtitle?: string;
   content: string;
@@ -21,7 +32,8 @@ interface HeroProps {
   ctaLink2?: string;
   ctaExternal2?: boolean;
   namespace?: string;
-  headlineSize?: 'small' | 'medium' | 'large' | 'xl';
+  /** Sanity sends null when unset, so the 'medium' fallback is applied at use. */
+  headlineSize?: keyof typeof HEADLINE_CLASS | null;
   image?: any;
   imageAlt?: string;
   isHome?: boolean;
@@ -51,6 +63,7 @@ const shortestAngleDelta = (target: number, current: number) =>
   ((((target - current) % 360) + 540) % 360) - 180;
 
 const LandingHero: React.FC<HeroProps> = ({
+  eyebrow,
   title,
   subtitle,
   content,
@@ -60,7 +73,7 @@ const LandingHero: React.FC<HeroProps> = ({
   ctaLink2,
   ctaExternal1,
   ctaExternal2,
-  headlineSize = 'medium',
+  headlineSize,
   image,
   imageAlt,
   isHome,
@@ -217,7 +230,7 @@ const LandingHero: React.FC<HeroProps> = ({
         if (!blob) return;
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
-        link.download = `nextflow-summit-2026-${Date.now()}.png`;
+        link.download = `nextflow-summit-${SUMMIT_YEAR}-${Date.now()}.png`;
         link.href = url;
         link.click();
         URL.revokeObjectURL(url);
@@ -249,14 +262,13 @@ const LandingHero: React.FC<HeroProps> = ({
             className="w-full h-full sm:pr-10 md:mt-10 md:pb-15"
           >
             <div className="flex flex-col">
+              {eyebrow && (
+                <p className="monospace uppercase text-xs mb-4 text-nextflow bg-black w-fit relative z-30">
+                  {eyebrow}
+                </p>
+              )}
               <h1
-                className={`w-full md:max-w-[800px] relative
-                  ${!headlineSize && 'h3'}
-                  ${headlineSize === 'xl' ? 'h1' : ''} 
-                  ${headlineSize === 'large' ? 'h2' : ''} 
-                  ${headlineSize === 'medium' ? 'h3' : ''} 
-                  ${headlineSize === 'small' ? 'h4' : ''} 
-                `}
+                className={`w-full md:max-w-[800px] relative ${HEADLINE_CLASS[headlineSize ?? 'medium']}`}
               >
                 <span
                   className="bg-black box-decoration-clone w-fit relative z-30"
@@ -278,7 +290,7 @@ const LandingHero: React.FC<HeroProps> = ({
                 />
               </div>
             </div>
-            <h1 className="h1 my-4 sm:max-w-[500px]  ">{subtitle}</h1>
+            {subtitle && <p className="h1 my-4 sm:max-w-[500px]">{subtitle}</p>}
 
             <div className="flex flex-col sm:max-w-[550px] relative">
               <div className={clsx('z-50 pointer-events-auto bg-black')}>

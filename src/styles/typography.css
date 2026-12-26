@@ -58,6 +58,16 @@ h6,
   }
 }
 
+/* Hero titles (homepage, Call for Abstracts, Past Events): .h3, but on phones
+   shrink so "Nextflow Summit" (~7.4em wide) fits on one line at 320-375px.
+   The rem term keeps it scaling with the user's text size. Scoped below --sm
+   (62.5rem) so it doesn't override .h3's larger sizes. */
+@media (max-width: 62.49rem) {
+  .h3.hero-title {
+    font-size: min(3.125rem, 0.625rem + 8.5vw);
+  }
+}
+
 /* 50px */
 .h5 {
   font-size: 25px;
